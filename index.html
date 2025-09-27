@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب الفيسبوك - صفحة شخصية</title>
+    <style>
+        /* أنماط CSS العامة */
+        :root {
+            --primary-color: #8a2be2; /* اللون البنفسجي */
+            --secondary-color: #000000; /* اللون الأسود */
+            --accent-color: #a855f7; /* لون بنفسجي فاتح */
+            --text-color: #f8f9fa; /* لون النص */
+            --background-color: #1a1a1a; /* لون الخلفية */
+            --border-radius: 15px; /* نصف قطر الحدود */
+            --transition: all 0.3s ease; /* تأثير الانتقال */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* أنماط الرأس */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-color);
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            transition: var(--transition);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.7);
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .profile-title {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* أنماط زر الفيسبوك */
+        .facebook-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1877f2, #0d5cb6);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(24, 119, 242, 0.3);
+            margin-top: 20px;
+        }
+
+        .facebook-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(24, 119, 242, 0.5);
+            background: linear-gradient(135deg, #0d5cb6, #1877f2);
+        }
+
+        .facebook-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* أنماط المحتوى */
+        .content {
+            flex: 1;
+            padding: 30px 0;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .section h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* أنماط الفوتر */
+        footer {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            font-size: 1rem;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .facebook-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-name {
+                font-size: 1.7rem;
+            }
+            
+            .profile-image {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-container">
+                <img src="pic.png" alt="الصورة الشخصية" class="profile-image">
+                <h1 class="profile-name">حساب الفيسبوك</h1>
+                <p class="profile-title">تواصل معنا عبر الفيسبوك</p>
+                <a href="https://www.facebook.com/profile.php?id=61575042326028" class="facebook-btn" target="_blank">
+                    <svg class="facebook-icon" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    زيارة الحساب
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="container">
+            <section class="section">
+                <h2>عن الحساب</h2>
+                <p>هذا هو الحساب الرسمي على الفيسبوك. يمكنك من خلاله متابعة آخر الأخبار والتحديثات والتفاعل مع المحتوى المميز الذي نشاركه.</p>
+                <p>نحن نعمل على تقديم محتوى قيم ومفيد للمتابعين، ونتطلع دائمًا لسماع آرائكم واقتراحاتكم.</p>
+            </section>
+
+            <section class="section">
+                <h2>معلومات التواصل</h2>
+                <p>يمكنك التواصل معنا مباشرة عبر الرسائل الخاصة على الفيسبوك للحصول على استفساراتك أو مشاركة أفكارك.</p>
+                <p>نحن نرد على جميع الرسائل في أقرب وقت ممكن ونقدر تفاعلكم معنا.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">جميع الحقوق محفوظة &copy; <span id="current-year">2024</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تحديث السنة الحالية في الفوتر
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // تأثيرات إضافية للصورة عند التمرير
+        window.addEventListener('scroll', function() {
+            const profileImage = document.querySelector('.profile-image');
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            profileImage.style.transform = `translateY(${rate}px) scale(${1 + Math.abs(rate)*0.001})`;
+        });
+    </script>
+</body>
+</html>
